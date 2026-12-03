@@ -8,10 +8,37 @@ table**. Pirate catches score points by rarity. The top **eligible** scorer wins
 and every participant get **shards**, and the rare tiers also give a keepable **trophy** item. The start time **rotates
 daily** so players in every timezone get a fair shot. The plugin runs everything by itself; staff can step in.
 
-- Paper API **26.2** (runs on UniverseSpigot 26.2), Java **25**, Maven.
-- Hard dependencies: **WorldGuard** (7.0.19) and **PlaceholderAPI**.
-- Storage: **SQLite** (`plugins/CraftedPirateCatch/data.db`). The driver is loaded through `plugin.yml` `libraries:`.
-- Rewards are **console commands in config**: ExcellentCrates for the key, ItemsAdder for shards and trophies.
+Author: SamsSide. Licence: MIT.
+
+## Requirements
+
+- **Server:** Paper (or a Paper fork) for Minecraft **26.2** or newer (`api-version: '26.2'`, built against
+  `paper-api [26.2.build,)`). Not Folia-compatible.
+- **Java:** **25** or newer.
+- **Required plugins:** **WorldGuard** (built against 7.0.19) and **PlaceholderAPI**.
+- **Storage:** **SQLite** (`plugins/CraftedPirateCatch/data.db`). The driver is downloaded by the server through
+  `plugin.yml` `libraries:`; nothing is shaded.
+- Rewards are **console commands in config**. The defaults use ExcellentCrates for the key and ItemsAdder for shards and
+  trophies, but neither is a dependency: change the commands to whatever your server uses.
+
+### Using it on another server
+
+This plugin was made for one event on one server, and its defaults show it. Before using it elsewhere, change:
+
+- `schedule.first-day` / `schedule.last-day`: the defaults are the November 2026 season (2026-11-02 to 2026-11-30).
+  Events are only scheduled between those dates; after `last-day` the season is over.
+- `region.world` / `region.id`: the defaults are world `spawn` and region `pirate_dock`.
+- `rewards.key-command`, `rewards.shard-command` and the `trophy-command` of each loot tier: the defaults give
+  Crafted Survival's own ExcellentCrates crate (`crafted_pirate`) and ItemsAdder items (`craftedsurvival:shard`,
+  `bee_pirate:*`, `pirate_treasure_new:*`), which won't exist on your server.
+- `messages.yml` is themed for a pirate event; edit the text to suit.
+
+## Installation
+
+1. Download `CraftedPirateCatch-<version>.jar` from the
+   [Releases](https://github.com/SamsSide/CraftedPirateCatch/releases) page.
+2. Put it in your server's `plugins/` folder next to WorldGuard and PlaceholderAPI, and restart.
+3. Follow [Setup](#setup) below.
 
 ---
 
@@ -56,7 +83,7 @@ time left and the current leader. At the end the results are broadcast and rewar
 
 ## Setup
 
-1. Drop `CraftedPirateCatch-1.0.0.jar` into `plugins/` next to WorldGuard and PlaceholderAPI, then start the server once
+1. Drop `CraftedPirateCatch-<version>.jar` into `plugins/` next to WorldGuard and PlaceholderAPI, then start the server once
    to generate `config.yml` and `messages.yml`.
 2. Build the dock, then create the WorldGuard region in the spawn world:
    `/rg define pirate_dock` (in world `spawn`). If you use other names, set `region.world` and `region.id`.
@@ -351,11 +378,17 @@ because pre-upgrade days are whole-day records.
 
 **Does it clash with CraftedEvents fishing events?** No. Both plugins can count the same fish independently.
 
-## Building
+## Building from source
+
+Needs JDK 25 or newer and Maven.
 
 ```
-mvn clean package
+mvn -B package
 ```
 
-This produces `target/CraftedPirateCatch-1.0.0.jar` and runs the unit tests (rotation, reward allocation, loot rolls,
-SQLite storage). Nothing is shaded.
+This produces `target/CraftedPirateCatch-<version>.jar` and runs the unit tests (rotation, reward allocation, loot
+rolls, SQLite storage). Nothing is shaded. `./check.sh` runs the same build as `mvn verify`.
+
+## Licence
+
+MIT — see [LICENSE](LICENSE).
